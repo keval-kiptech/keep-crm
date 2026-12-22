@@ -38,6 +38,17 @@ app.use(cors());
 app.use(express.json({ limit: '5mb' }));
 app.use(express.urlencoded({ extended: true }));
 
+// Ensure database is initialized before handling any API request (serverless-safe)
+app.use(async (req, res, next) => {
+  try {
+    await initDatabase();
+    return next();
+  } catch (err) {
+    console.error('Database initialization error:', err);
+    return res.status(500).json({ error: 'Database initialization failed' });
+  }
+});
+
 // Helpers
 function addHistory(leadId, user, action, details = '') {
   runSql(
@@ -1455,26 +1466,32 @@ app.post('/api/integrations/import', requireAuth, requireAdmin, (req, res) => {
   return res.json({ ok: true, total: records.length, imported, duplicates, errors, details });
 });
 
-// Serve built frontend in production
-const distDir = path.join(__dirname, '..', 'dist');
-if (fs.existsSync(distDir)) {
-  app.use(express.static(distDir));
-  app.get('*', (req, res) => {
-    if (req.path.startsWith('/api/')) {
-      return res.status(404).json({ error: 'API route not found' });
-    }
-    return res.sendFile(path.join(distDir, 'index.html'));
-  });
+const IS_SERVERLESS = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
+
+// Serve built frontend in standalone production mode (Vercel serves dist/ natively)
+if (!IS_SERVERLESS) {
+  const distDir = path.join(__dirname, '..', 'dist');
+  if (fs.existsSync(distDir)) {
+    app.use(express.static(distDir));
+    app.get('*', (req, res) => {
+      if (req.path.startsWith('/api/')) {
+        return res.status(404).json({ error: 'API route not found' });
+      }
+      return res.sendFile(path.join(distDir, 'index.html'));
+    });
+  }
+
+  // Start server after DB initialization
+  initDatabase()
+    .then(() => {
+      app.listen(PORT, () => {
+        console.log(`KeepLeads CRM API running on http://localhost:${PORT}`);
+      });
+    })
+    .catch((err) => {
+      console.error('Failed to initialize database:', err);
+      process.exit(1);
+    });
 }
 
-// Start server after DB initialization
-initDatabase()
-  .then(() => {
-    app.listen(PORT, () => {
-      console.log(`KeepLeads CRM API running on http://localhost:${PORT}`);
-    });
-  })
-  .catch((err) => {
-    console.error('Failed to initialize database:', err);
-    process.exit(1);
-  });
+export default app;

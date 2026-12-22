@@ -7,20 +7,26 @@ import { generateSecretToken, normalizePhone, formatPhoneWithPlus91, composeRawN
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const DATA_DIR = path.join(__dirname, 'data');
+const IS_SERVERLESS = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
+const DATA_DIR = IS_SERVERLESS ? '/tmp/keepleads-data' : path.join(__dirname, 'data');
 const DB_PATH = path.join(DATA_DIR, 'keepleads.sqlite');
 
 let db = null;
+let initPromise = null;
 
 export function saveDb() {
   if (!db) return;
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
+  try {
+    if (!fs.existsSync(DATA_DIR)) {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
+    const data = db.export();
+    const tmpPath = `${DB_PATH}.tmp`;
+    fs.writeFileSync(tmpPath, Buffer.from(data));
+    fs.renameSync(tmpPath, DB_PATH);
+  } catch (err) {
+    console.warn('saveDb skipped:', err.message);
   }
-  const data = db.export();
-  const tmpPath = `${DB_PATH}.tmp`;
-  fs.writeFileSync(tmpPath, Buffer.from(data));
-  fs.renameSync(tmpPath, DB_PATH);
 }
 
 export function queryAll(sql, params = []) {
@@ -70,12 +76,32 @@ export function generateNextLeadId() {
   return `LD-${year}-${String(next).padStart(4, '0')}`;
 }
 
-export async function initDatabase() {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
+export function initDatabase() {
+  if (db) return Promise.resolve(db);
+  if (initPromise) return initPromise;
+  initPromise = _initDatabaseInternal().catch((err) => {
+    initPromise = null;
+    throw err;
+  });
+  return initPromise;
+}
+
+async function _initDatabaseInternal() {
+  try {
+    if (!fs.existsSync(DATA_DIR)) {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
+  } catch {
+    // ignore read-only mkdir issues
   }
 
-  const SQL = await initSqlJs();
+  const wasmCandidates = [
+    path.resolve(__dirname, '../node_modules/sql.js/dist/sql-wasm.wasm'),
+    path.resolve(process.cwd(), 'node_modules/sql.js/dist/sql-wasm.wasm'),
+  ];
+  const wasmPath = wasmCandidates.find((p) => fs.existsSync(p));
+  const SQL = await initSqlJs(wasmPath ? { locateFile: () => wasmPath } : undefined);
+
   if (fs.existsSync(DB_PATH)) {
     const fileBuffer = fs.readFileSync(DB_PATH);
     db = new SQL.Database(fileBuffer);
