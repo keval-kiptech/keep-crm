@@ -439,7 +439,7 @@ export default function App() {
           user={user}
         />
 
-        <main className="flex-1 min-w-0 px-3.5 sm:px-6 py-5 sm:py-6">
+        <main className="flex-1 min-w-0 px-2.5 sm:px-6 py-4 sm:py-6">
           {activeView === 'leads' && (
             <div className="max-w-7xl mx-auto">
               {/* Requirement #8: Homepage Open / Closed / Not Interested total counts */}
@@ -582,7 +582,7 @@ export default function App() {
                         className={
                           viewMode === 'list'
                             ? 'max-w-3xl mx-auto flex flex-col gap-3'
-                            : 'columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-4'
+                            : 'columns-2 lg:columns-3 xl:columns-4 gap-2.5 sm:gap-4'
                         }
                       >
                         {pinnedLeads.map((lead) => (
@@ -618,7 +618,7 @@ export default function App() {
                         className={
                           viewMode === 'list'
                             ? 'max-w-3xl mx-auto flex flex-col gap-3'
-                            : 'columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-4'
+                            : 'columns-2 lg:columns-3 xl:columns-4 gap-2.5 sm:gap-4'
                         }
                       >
                         {otherLeads.map((lead) => (

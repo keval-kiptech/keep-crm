@@ -71,24 +71,24 @@ export default function LeadCard({
   return (
     <article
       onClick={() => onOpen(lead)}
-      className={`keep-card group relative rounded-2xl border p-4 cursor-pointer flex flex-col gap-2.5 ${
-        viewMode === 'list' ? 'w-full' : 'mb-4'
+      className={`keep-card group relative rounded-2xl border p-2.5 sm:p-4 cursor-pointer flex flex-col gap-2 sm:gap-2.5 ${
+        viewMode === 'list' ? 'w-full' : 'mb-2.5 sm:mb-4'
       }`}
       style={{ backgroundColor: noteColor.bg, borderColor: noteColor.border }}
     >
       {/* Top Bar: Lead ID + Source + Status + Pin */}
-      <div className="flex items-start justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+      <div className="flex items-start justify-between gap-1 sm:gap-2">
+        <div className="flex flex-wrap items-center gap-1 sm:gap-1.5 min-w-0">
           <button
             type="button"
             onClick={copyLeadId}
-            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-black/6 hover:bg-black/10 text-[10.5px] font-mono font-semibold text-[#3C4043] transition cursor-pointer"
+            className="inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded-md bg-black/6 hover:bg-black/10 text-[9.5px] sm:text-[10.5px] font-mono font-semibold text-[#3C4043] transition cursor-pointer"
             title="Copy permanent Lead ID"
           >
             {lead.lead_code}
             {copied ? <Check className="w-2.5 h-2.5 text-[#188038]" /> : <Copy className="w-2.5 h-2.5 opacity-60" />}
           </button>
-          <span className={`inline-flex items-center px-1.5 py-0.5 rounded-md border text-[10px] font-semibold ${sourceStyle}`}>
+          <span className={`inline-flex items-center px-1.5 py-0.5 rounded-md border text-[9.5px] sm:text-[10px] font-semibold ${sourceStyle}`}>
             {lead.source}
           </span>
           <select
@@ -98,7 +98,7 @@ export default function LeadCard({
               e.stopPropagation();
               onChangeStatus(lead, e.target.value);
             }}
-            className={`px-1.5 py-0.5 rounded-full border text-[10px] font-semibold focus:outline-none cursor-pointer ${statusStyle.bg} ${statusStyle.text} ${statusStyle.border}`}
+            className={`px-1.5 py-0.5 rounded-full border text-[9.5px] sm:text-[10px] font-semibold max-w-full focus:outline-none cursor-pointer ${statusStyle.bg} ${statusStyle.text} ${statusStyle.border}`}
             title="Change lead status"
           >
             <option value="Open">Open</option>
@@ -113,7 +113,7 @@ export default function LeadCard({
             e.stopPropagation();
             onTogglePin(lead);
           }}
-          className={`p-1.5 rounded-full transition cursor-pointer shrink-0 -mt-1 -mr-1 ${
+          className={`p-1 sm:p-1.5 rounded-full transition cursor-pointer shrink-0 -mt-1 -mr-1 ${
             lead.pinned
               ? 'text-[#202124] bg-black/8'
               : 'text-[#5F6368] opacity-60 group-hover:opacity-100 hover:bg-black/6'
@@ -128,25 +128,25 @@ export default function LeadCard({
       {/* Verbatim Note Text (exactly as typed by the note maker) */}
       <div className="pt-0.5">
         {displayNote && displayNote.trim() ? (
-          <p className="text-[14px] text-[#202124] leading-relaxed whitespace-pre-wrap break-words font-normal">
+          <p className="text-[13px] sm:text-[14px] text-[#202124] leading-snug sm:leading-relaxed whitespace-pre-wrap break-words font-normal">
             {displayNote}
           </p>
         ) : (
-          <p className="text-[13px] text-[#80868B] italic">Empty note — click to type...</p>
+          <p className="text-[12px] sm:text-[13px] text-[#80868B] italic">Empty note — click to type...</p>
         )}
       </div>
 
       {/* Quick Call & Direct WhatsApp Row (only when a phone number exists) */}
       {lead.phone && (
-        <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+        <div className="flex flex-wrap items-center gap-1 sm:gap-1.5 pt-0.5">
           <a
             href={buildTelUrl(lead.phone)}
             onClick={(e) => e.stopPropagation()}
-            className="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-white/80 hover:bg-white border border-black/10 text-[11.5px] font-semibold text-[#202124] transition"
+            className="inline-flex items-center gap-1 sm:gap-1.5 max-w-full px-1.5 sm:px-2 py-1 rounded-lg bg-white/80 hover:bg-white border border-black/10 text-[10.5px] sm:text-[11.5px] font-semibold text-[#202124] transition"
             title="Call customer"
           >
-            <Phone className="w-3 h-3 text-[#1A73E8]" />
-            <span>{lead.phone}</span>
+            <Phone className="w-3 h-3 text-[#1A73E8] shrink-0" />
+            <span className="truncate">{lead.phone}</span>
           </a>
           <a
             href={buildWhatsAppUrl(lead.phone, lead.name, lead.lead_code)}
@@ -156,10 +156,10 @@ export default function LeadCard({
               e.stopPropagation();
               onWhatsAppClick?.(lead);
             }}
-            className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#E6F7EC] hover:bg-[#D1F2DC] border border-[#A5E2B8] text-[11.5px] font-semibold text-[#127A3B] transition"
+            className="inline-flex items-center gap-1 px-1.5 sm:px-2 py-1 rounded-lg bg-[#E6F7EC] hover:bg-[#D1F2DC] border border-[#A5E2B8] text-[10.5px] sm:text-[11.5px] font-semibold text-[#127A3B] transition"
             title="Open WhatsApp chat directly"
           >
-            <WhatsAppIcon className="w-3.5 h-3.5" />
+            <WhatsAppIcon className="w-3.5 h-3.5 shrink-0" />
             <span>WhatsApp</span>
           </a>
         </div>
@@ -173,11 +173,11 @@ export default function LeadCard({
         }}
       >
         {lead.sub_notes && lead.sub_notes.length > 0 && (
-          <div className="pl-2.5 border-l-2 border-black/12 space-y-1">
+          <div className="pl-2 sm:pl-2.5 border-l-2 border-black/12 space-y-1">
             {lead.sub_notes.slice(0, 3).map((sn) => (
               <div
                 key={sn.id}
-                className="flex items-start gap-2 text-[12px] leading-snug"
+                className="flex items-start gap-1.5 sm:gap-2 text-[11.5px] sm:text-[12px] leading-snug"
                 onClick={(e) => e.stopPropagation()}
               >
                 <button
@@ -240,12 +240,12 @@ export default function LeadCard({
                 }
               }}
               placeholder="Write a sub-note..."
-              className="flex-1 min-w-0 px-2.5 py-1 rounded-lg bg-white/90 border border-black/15 text-xs text-[#202124] placeholder:text-[#70757A] focus:outline-none focus:bg-white focus:border-[#1A73E8]"
+              className="flex-1 min-w-0 px-2 sm:px-2.5 py-1 rounded-lg bg-white/90 border border-black/15 text-[11px] sm:text-xs text-[#202124] placeholder:text-[#70757A] focus:outline-none focus:bg-white focus:border-[#1A73E8]"
             />
             <button
               type="submit"
               disabled={submittingSub || !subNoteText.trim()}
-              className="px-2.5 py-1 rounded-lg bg-[#202124] text-white text-[11px] font-semibold cursor-pointer disabled:opacity-45"
+              className="px-2 sm:px-2.5 py-1 rounded-lg bg-[#202124] text-white text-[10.5px] sm:text-[11px] font-semibold cursor-pointer disabled:opacity-45 shrink-0"
             >
               Add
             </button>
@@ -268,7 +268,7 @@ export default function LeadCard({
       {/* Next Reminder Pill */}
       {rem && (
         <div
-          className={`inline-flex items-center gap-1.5 self-start px-2.5 py-1 rounded-lg text-[11px] font-semibold border ${
+          className={`inline-flex items-center gap-1 sm:gap-1.5 self-start max-w-full px-2 sm:px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-semibold border ${
             remOverdue
               ? 'bg-[#FCE8E6] text-[#C5221F] border-[#F4C7C3]'
               : remToday
@@ -277,13 +277,13 @@ export default function LeadCard({
           }`}
         >
           {remOverdue ? <AlertCircle className="w-3 h-3 shrink-0" /> : <Clock className="w-3 h-3 shrink-0" />}
-          <span>{formatReminderTime(rem.due_at)}</span>
+          <span className="truncate">{formatReminderTime(rem.due_at)}</span>
         </div>
       )}
 
       {/* Multi-Tags */}
       {lead.tags && lead.tags.length > 0 && (
-        <div className="flex flex-wrap gap-1.5 pt-0.5">
+        <div className="flex flex-wrap gap-1 sm:gap-1.5 pt-0.5">
           {lead.tags.map((tag) => (
             <button
               key={tag.id}
@@ -292,7 +292,7 @@ export default function LeadCard({
                 e.stopPropagation();
                 onTagClick?.(tag.id);
               }}
-              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-black/6 hover:bg-black/11 text-[11px] font-medium text-[#3C4043] transition cursor-pointer"
+              className="inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded-full bg-black/6 hover:bg-black/11 text-[10px] sm:text-[11px] font-medium text-[#3C4043] transition cursor-pointer"
               title={`Filter by label: ${tag.name}`}
             >
               <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: tag.color }} />
@@ -303,7 +303,7 @@ export default function LeadCard({
       )}
 
       {/* Card Footer Toolbar */}
-      <div className="mt-1 pt-2 border-t border-black/5 flex items-center justify-between gap-2">
+      <div className="mt-1 pt-2 border-t border-black/5 flex items-center justify-between gap-1 sm:gap-2 relative">
         <div className="flex items-center gap-1.5 min-w-0">
           {(lead.created_by_name || lead.assigned_name) && (
             <span
@@ -316,12 +316,12 @@ export default function LeadCard({
               >
                 {getInitials(lead.created_by_name || lead.assigned_name)}
               </span>
-              <span className="truncate">{(lead.created_by_name || lead.assigned_name).split(' ')[0]}</span>
+              <span className="hidden sm:inline truncate">{(lead.created_by_name || lead.assigned_name).split(' ')[0]}</span>
             </span>
           )}
         </div>
 
-        <div className="flex items-center gap-0.5 relative">
+        <div className="flex items-center gap-0.5 shrink-0">
           {/* (i) Auto-categorized Note Info Icon */}
           <button
             type="button"
@@ -337,42 +337,40 @@ export default function LeadCard({
           </button>
 
           {/* Note Color Picker */}
-          <div className="relative">
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setShowColors((v) => !v);
-              }}
-              className="p-1.5 rounded-full text-[#5F6368] hover:bg-black/7 opacity-70 group-hover:opacity-100 transition cursor-pointer"
-              title="Change card color"
-              aria-label="Change card color"
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              setShowColors((v) => !v);
+            }}
+            className="p-1.5 rounded-full text-[#5F6368] hover:bg-black/7 opacity-70 group-hover:opacity-100 transition cursor-pointer"
+            title="Change card color"
+            aria-label="Change card color"
+          >
+            <Palette className="w-3.5 h-3.5" />
+          </button>
+          {showColors && (
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="absolute left-0 right-0 sm:left-auto sm:right-0 bottom-full mb-1.5 z-30 sm:w-max bg-white rounded-xl border border-[#E0E2E6] shadow-xl p-1.5 flex flex-wrap sm:flex-nowrap justify-center sm:justify-start items-center gap-1"
             >
-              <Palette className="w-3.5 h-3.5" />
-            </button>
-            {showColors && (
-              <div
-                onClick={(e) => e.stopPropagation()}
-                className="absolute right-0 bottom-8 z-30 bg-white rounded-xl border border-[#E0E2E6] shadow-xl p-1.5 flex items-center gap-1"
-              >
-                {NOTE_COLORS.map((c) => (
-                  <button
-                    key={c.id}
-                    type="button"
-                    onClick={() => {
-                      onChangeColor(lead, c.id);
-                      setShowColors(false);
-                    }}
-                    title={c.label}
-                    className={`w-5 h-5 rounded-full border cursor-pointer ${
-                      lead.color === c.id ? 'ring-2 ring-[#202124] ring-offset-1' : 'hover:scale-110'
-                    }`}
-                    style={{ backgroundColor: c.swatch, borderColor: c.border }}
-                  />
-                ))}
-              </div>
-            )}
-          </div>
+              {NOTE_COLORS.map((c) => (
+                <button
+                  key={c.id}
+                  type="button"
+                  onClick={() => {
+                    onChangeColor(lead, c.id);
+                    setShowColors(false);
+                  }}
+                  title={c.label}
+                  className={`w-5 h-5 rounded-full border cursor-pointer ${
+                    lead.color === c.id ? 'ring-2 ring-[#202124] ring-offset-1' : 'hover:scale-110'
+                  }`}
+                  style={{ backgroundColor: c.swatch, borderColor: c.border }}
+                />
+              ))}
+            </div>
+          )}
 
           <button
             type="button"
