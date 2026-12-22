@@ -38,7 +38,7 @@ export default function StatusSummary({ stats, activeStatus, onSelectStatus, onO
   const todayCount = (stats?.reminders_overdue || 0) + (stats?.reminders_today || 0);
 
   return (
-    <section className="grid grid-cols-2 lg:grid-cols-5 gap-3 mb-5">
+    <section className="grid grid-cols-2 lg:grid-cols-5 gap-2.5 sm:gap-3 mb-5">
       {cards.map((c) => {
         const Icon = c.icon;
         const selected = activeStatus === c.key;
@@ -46,20 +46,20 @@ export default function StatusSummary({ stats, activeStatus, onSelectStatus, onO
           <button
             key={c.key}
             onClick={() => onSelectStatus(selected ? '' : c.key)}
-            className={`text-left rounded-2xl border px-4 py-3.5 transition-all cursor-pointer flex items-center justify-between gap-2 ${
+            className={`text-left rounded-2xl border px-3 py-3 sm:px-4 sm:py-3.5 transition-all cursor-pointer flex items-center justify-between gap-2 ${
               selected ? `${c.ring} ring-1 shadow-xs` : c.idle
             }`}
           >
             <div className="min-w-0">
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-[#5F6368] truncate">
+              <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wide text-[#5F6368] truncate">
                 {c.label}
               </p>
               <p className={`mt-1 font-display text-2xl font-extrabold leading-none ${c.valueColor}`}>
                 {c.count}
               </p>
             </div>
-            <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${c.iconBg}`}>
-              <Icon className="w-5 h-5" />
+            <div className={`w-8 h-8 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center shrink-0 ${c.iconBg}`}>
+              <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
           </button>
         );
@@ -68,32 +68,32 @@ export default function StatusSummary({ stats, activeStatus, onSelectStatus, onO
       {/* Total Leads card */}
       <button
         onClick={() => onSelectStatus('')}
-        className={`text-left rounded-2xl border px-4 py-3.5 transition-all cursor-pointer flex items-center justify-between gap-2 ${
+        className={`text-left rounded-2xl border px-3 py-3 sm:px-4 sm:py-3.5 transition-all cursor-pointer flex items-center justify-between gap-2 ${
           activeStatus === ''
             ? 'border-[#F2C744] bg-[#FFF8E1] ring-1 ring-[#FBBC04]/70'
             : 'bg-white border-[#E0E2E6] hover:border-[#DADCE0]'
         }`}
       >
         <div className="min-w-0">
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-[#5F6368] truncate">
+          <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wide text-[#5F6368] truncate">
             Total Leads
           </p>
           <p className="mt-1 font-display text-2xl font-extrabold leading-none text-[#202124]">
             {stats?.total ?? 0}
           </p>
         </div>
-        <div className="w-10 h-10 rounded-xl bg-[#FEEFC3] text-[#8C6500] flex items-center justify-center shrink-0">
-          <Layers className="w-5 h-5" />
+        <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-[#FEEFC3] text-[#8C6500] flex items-center justify-center shrink-0">
+          <Layers className="w-4 h-4 sm:w-5 sm:h-5" />
         </div>
       </button>
 
       {/* Today's Pending Calls card */}
       <button
         onClick={onOpenReminders}
-        className="col-span-2 lg:col-span-1 text-left rounded-2xl border border-[#E0E2E6] bg-white hover:border-[#F6D565] hover:bg-[#FFFDF5] px-4 py-3.5 transition-all cursor-pointer flex items-center justify-between gap-2"
+        className="col-span-2 lg:col-span-1 text-left rounded-2xl border border-[#E0E2E6] bg-white hover:border-[#F6D565] hover:bg-[#FFFDF5] px-3 py-3 sm:px-4 sm:py-3.5 transition-all cursor-pointer flex items-center justify-between gap-2"
       >
         <div className="min-w-0">
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-[#5F6368] truncate">
+          <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wide text-[#5F6368] truncate">
             Due Today / Overdue
           </p>
           <div className="mt-1 flex items-baseline gap-2">
@@ -107,8 +107,8 @@ export default function StatusSummary({ stats, activeStatus, onSelectStatus, onO
             )}
           </div>
         </div>
-        <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${todayCount > 0 ? 'bg-[#FEF7E0] text-[#E37400]' : 'bg-[#F1F3F4] text-[#5F6368]'}`}>
-          <BellRing className="w-5 h-5" />
+        <div className={`w-8 h-8 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center shrink-0 ${todayCount > 0 ? 'bg-[#FEF7E0] text-[#E37400]' : 'bg-[#F1F3F4] text-[#5F6368]'}`}>
+          <BellRing className="w-4 h-4 sm:w-5 sm:h-5" />
         </div>
       </button>
     </section>
