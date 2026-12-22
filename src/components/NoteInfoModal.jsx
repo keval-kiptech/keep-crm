@@ -15,7 +15,6 @@ import {
   Tag,
   Calendar,
   UserCircle2,
-  Sparkles,
 } from 'lucide-react';
 import WhatsAppIcon from './WhatsAppIcon';
 import { api } from '../api';
@@ -126,9 +125,8 @@ export default function NoteInfoModal({
               <h2 className="font-display font-bold text-base text-[#202124] leading-tight">
                 Note Info
               </h2>
-              <p className="text-[11px] text-[#5F6368] flex items-center gap-1">
-                <Sparkles className="w-3 h-3 text-[#E37400]" />
-                Auto-categorized from the typed note
+              <p className="text-[11px] text-[#5F6368]">
+                Contact details &amp; lead information
               </p>
             </div>
           </div>
@@ -143,11 +141,11 @@ export default function NoteInfoModal({
         </div>
 
         {loading || !lead ? (
-          <div className="p-12 text-center text-sm text-[#5F6368]">Loading categorized note info...</div>
+          <div className="p-12 text-center text-sm text-[#5F6368]">Loading note info...</div>
         ) : editing ? (
           <form onSubmit={handleSaveCategorized} className="flex-1 overflow-y-auto p-5 space-y-3">
             <p className="text-[11px] text-[#5F6368] bg-[#F8F9FA] rounded-xl px-3 py-2 border border-[#ECEEF0]">
-              Editing here updates the categorized info only — the original note text typed by the creator stays unchanged. Phone numbers automatically get <strong>+91</strong>.
+              Editing here updates the note info only — the original note text typed by the creator stays unchanged. Phone numbers automatically get <strong>+91</strong>.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
@@ -210,7 +208,7 @@ export default function NoteInfoModal({
               </div>
             </div>
             <div>
-              <label className="block text-[11px] font-semibold text-[#5F6368] mb-1">Categorized Note / Details</label>
+              <label className="block text-[11px] font-semibold text-[#5F6368] mb-1">Details / Remarks</label>
               <textarea
                 rows={4}
                 value={fields.enquiry}
@@ -260,9 +258,9 @@ export default function NoteInfoModal({
               </span>
             </div>
 
-            {/* Auto-categorized fields grid */}
+            {/* Info fields grid */}
             <div className="rounded-2xl border border-[#E0E2E6] divide-y divide-[#F1F3F4] overflow-hidden">
-              <InfoRow icon={User} label="Name" value={lead.name || 'Not detected'} />
+              <InfoRow icon={User} label="Name" value={lead.name} placeholder="Not set" />
               <div className="px-4 py-3 flex items-center justify-between gap-3 bg-white">
                 <div className="flex items-start gap-3 min-w-0">
                   <Phone className="w-4 h-4 text-[#1A73E8] mt-0.5 shrink-0" />
@@ -276,7 +274,7 @@ export default function NoteInfoModal({
                         {lead.phone}
                       </a>
                     ) : (
-                      <p className="text-sm text-[#80868B] italic">Not detected</p>
+                      <p className="text-sm text-[#80868B] italic">Not set</p>
                     )}
                   </div>
                 </div>
@@ -292,8 +290,8 @@ export default function NoteInfoModal({
                   </a>
                 )}
               </div>
-              <InfoRow icon={Building2} label="Company Name" value={lead.company} placeholder="Not detected" />
-              <InfoRow icon={MapPin} label="City / Location" value={lead.city} placeholder="Not detected" />
+              <InfoRow icon={Building2} label="Company Name" value={lead.company} placeholder="Not set" />
+              <InfoRow icon={MapPin} label="City / Location" value={lead.city} placeholder="Not set" />
               {lead.email && <InfoRow icon={Mail} label="Email" value={lead.email} />}
               <div className="px-4 py-3 flex items-start gap-3 bg-white">
                 <FileText className="w-4 h-4 text-[#5F6368] mt-0.5 shrink-0" />

@@ -20,7 +20,6 @@ import {
   normalizePhone,
   formatPhoneWithPlus91,
   composeRawNote,
-  parseFreeformNote,
   generateSecretToken,
   formatIndiaMartDate,
   parseIndiaMartRecord,
@@ -716,15 +715,14 @@ app.post('/api/leads', requireAuth, (req, res) => {
 
   const hasRawNote = raw_note !== undefined;
   const verbatimNote = hasRawNote ? String(raw_note) : '';
-  const parsed = hasRawNote ? parseFreeformNote(verbatimNote) : {};
 
-  const finalName = String(rawName !== undefined && rawName !== '' ? rawName : parsed.name || '').trim() || 'Untitled Note';
-  const rawPhoneCandidate = String(rawPhone !== undefined && rawPhone !== '' ? rawPhone : parsed.phone || '').trim();
+  const finalName = String(rawName || '').trim();
+  const rawPhoneCandidate = String(rawPhone || '').trim();
   const formattedPhone = rawPhoneCandidate ? formatPhoneWithPlus91(rawPhoneCandidate) : '';
-  const finalEmail = String(rawEmail !== undefined && rawEmail !== '' ? rawEmail : parsed.email || '').trim();
-  const finalCompany = String(rawCompany !== undefined && rawCompany !== '' ? rawCompany : parsed.company || '').trim();
-  const finalCity = String(rawCity !== undefined && rawCity !== '' ? rawCity : parsed.city || '').trim();
-  const finalEnquiry = String(rawEnquiry !== undefined && rawEnquiry !== '' ? rawEnquiry : parsed.enquiry || '').trim();
+  const finalEmail = String(rawEmail || '').trim();
+  const finalCompany = String(rawCompany || '').trim();
+  const finalCity = String(rawCity || '').trim();
+  const finalEnquiry = String(rawEnquiry || '').trim();
 
   const storedRawNote = hasRawNote
     ? verbatimNote
@@ -739,7 +737,7 @@ app.post('/api/leads', requireAuth, (req, res) => {
   const safeStatus = VALID_STATUSES.includes(status) ? status : 'Open';
   const safeSource = VALID_SOURCES.includes(source) ? source : 'Manual';
 
-  // Warn about duplicate phone only if a phone number was detected/provided
+  // Warn about duplicate phone only if a phone number was explicitly provided
   if (!force_duplicate && formattedPhone) {
     const dup = findDuplicateLead(formattedPhone);
     if (dup) {
@@ -819,45 +817,14 @@ app.put('/api/leads/:id', requireAuth, (req, res) => {
 
   const hasRawNoteUpdate = req.body?.raw_note !== undefined;
   const rawNote = hasRawNoteUpdate ? String(req.body.raw_note) : existing.raw_note;
-  const shouldReparse = hasRawNoteUpdate && Boolean(req.body?.reparse);
-  const parsed = shouldReparse ? parseFreeformNote(rawNote) : null;
 
-  const name = shouldReparse
-    ? (parsed.name || 'Untitled Note')
-    : req.body?.name !== undefined
-    ? String(req.body.name).trim() || 'Untitled Note'
-    : existing.name;
-
-  const rawPhoneInput = shouldReparse
-    ? parsed.phone
-    : req.body?.phone !== undefined
-    ? String(req.body.phone).trim()
-    : existing.phone;
+  const name = req.body?.name !== undefined ? String(req.body.name).trim() : existing.name;
+  const rawPhoneInput = req.body?.phone !== undefined ? String(req.body.phone).trim() : existing.phone;
   const phone = rawPhoneInput ? formatPhoneWithPlus91(rawPhoneInput) : '';
-
-  const email = shouldReparse
-    ? (parsed.email || existing.email)
-    : req.body?.email !== undefined
-    ? String(req.body.email).trim()
-    : existing.email;
-
-  const company = shouldReparse
-    ? parsed.company
-    : req.body?.company !== undefined
-    ? String(req.body.company).trim()
-    : existing.company;
-
-  const city = shouldReparse
-    ? parsed.city
-    : req.body?.city !== undefined
-    ? String(req.body.city).trim()
-    : existing.city;
-
-  const enquiry = shouldReparse
-    ? parsed.enquiry
-    : req.body?.enquiry !== undefined
-    ? String(req.body.enquiry).trim()
-    : existing.enquiry;
+  const email = req.body?.email !== undefined ? String(req.body.email).trim() : existing.email;
+  const company = req.body?.company !== undefined ? String(req.body.company).trim() : existing.company;
+  const city = req.body?.city !== undefined ? String(req.body.city).trim() : existing.city;
+  const enquiry = req.body?.enquiry !== undefined ? String(req.body.enquiry).trim() : existing.enquiry;
 
   const status = req.body?.status && VALID_STATUSES.includes(req.body.status) ? req.body.status : existing.status;
   const source = req.body?.source && VALID_SOURCES.includes(req.body.source) ? req.body.source : existing.source;

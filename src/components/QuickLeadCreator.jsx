@@ -95,9 +95,7 @@ export default function QuickLeadCreator({ tags, currentUser, onCreated, onTagCr
       onToast({
         type: 'success',
         title: `Note ${res.lead.lead_code} saved`,
-        message: res.lead.phone
-          ? `Auto-detected ${res.lead.phone}. Click (i) to view categorized info.`
-          : 'Click (i) on the note to view categorized info.',
+        message: 'Click (i) on the note to view or edit contact info.',
       });
       resetForm();
     } catch (err) {
@@ -162,7 +160,7 @@ export default function QuickLeadCreator({ tags, currentUser, onCreated, onTagCr
                   submitNote(false);
                 }
               }}
-              placeholder="Take a note...&#10;&#10;Type freely (name, number, company, city, details) — it stays exactly as you type it and auto-categorizes under (i)."
+              placeholder="Take a note...&#10;&#10;Type freely — your note appears exactly as typed."
               className="w-full pr-9 bg-transparent text-[14.5px] leading-relaxed text-[#202124] placeholder:text-[#80868B] focus:outline-none resize-y min-h-[110px]"
             />
 
@@ -353,9 +351,6 @@ export default function QuickLeadCreator({ tags, currentUser, onCreated, onTagCr
                   </div>
                 )}
               </div>
-              <span className="hidden sm:inline ml-2 text-[11px] text-[#70757A]">
-                Auto-adds +91 &amp; categorizes under (i)
-              </span>
             </div>
 
             <div className="flex items-center gap-2">

@@ -155,18 +155,12 @@ export default function LeadModal({
   async function handleSaveLead() {
     setSaving(true);
     try {
-      const noteChanged = form.raw_note !== (lead.raw_note || '');
-      const res = await api.updateLead(leadId, {
-        ...form,
-        reparse: noteChanged,
-      });
+      const res = await api.updateLead(leadId, form);
       setLead(res.lead);
       onLeadUpdated(res.lead);
       onToast({
         type: 'success',
-        message: noteChanged
-          ? `Note ${res.lead.lead_code} saved & auto-categorized.`
-          : `Note ${res.lead.lead_code} updated.`,
+        message: `Note ${res.lead.lead_code} updated.`,
       });
       const fresh = await api.getLead(leadId);
       setHistory(fresh.history || []);
@@ -377,7 +371,7 @@ export default function LeadModal({
                     onOpenInfo?.(lead);
                   }}
                   className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-semibold text-[#1967D2] bg-[#E8F0FE] hover:bg-[#D2E3FC] transition cursor-pointer"
-                  title="View auto-categorized note info (i)"
+                  title="View / edit note info (i)"
                 >
                   <Info className="w-3.5 h-3.5" />
                   <span className="hidden sm:inline">Note Info</span>
@@ -449,7 +443,7 @@ export default function LeadModal({
                         onClick={() => onOpenInfo?.(lead)}
                         className="text-[11px] font-semibold text-[#1967D2] hover:underline cursor-pointer"
                       >
-                        View auto-categorized info →
+                        View / edit info →
                       </button>
                     </div>
                     <textarea
@@ -457,11 +451,8 @@ export default function LeadModal({
                       value={form.raw_note}
                       onChange={(e) => setForm((p) => ({ ...p, raw_note: e.target.value }))}
                       className="w-full px-3.5 py-3 rounded-2xl bg-white/85 border border-black/10 text-[14.5px] leading-relaxed text-[#202124] focus:outline-none focus:bg-white focus:border-[#1A73E8] resize-y"
-                      placeholder="Type freely — name, phone number, company, city, and note..."
+                      placeholder="Type freely..."
                     />
-                    <p className="mt-1 text-[11px] text-[#70757A]">
-                      Saving updates auto-categorizes Name, +91 Phone, Company, City &amp; Note inside the <strong>(i)</strong> info modal.
-                    </p>
                   </div>
 
                   {/* Status / Source / Assignee */}

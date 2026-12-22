@@ -330,7 +330,7 @@ export default function LeadCard({
               onOpenInfo?.(lead);
             }}
             className="p-1.5 rounded-full text-[#1967D2] bg-[#E8F0FE]/70 hover:bg-[#D2E3FC] transition cursor-pointer"
-            title="View auto-categorized note info (i)"
+            title="View note info (i)"
             aria-label="Note info"
           >
             <Info className="w-3.5 h-3.5" strokeWidth={2.3} />
